@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant hover-fine (@media (hover: hover) and (pointer: fine));
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-page: var(--surface-page);
+  --color-raised: var(--surface-raised);
+  --color-subtle: var(--surface-subtle);
+  --color-subtle-hover: var(--surface-subtle-hover);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-btn-primary: var(--btn-primary-bg);
+  --color-btn-primary-hover: var(--btn-primary-bg-hover);
+  --color-btn-primary-ink: var(--btn-primary-ink);
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --z-header: 100;
+  --border-hairline: 1px;
+
+  --surface-page: #f9faf9;
+  --surface-header: rgb(249 250 249 / 0.86);
+  --surface-raised: #ffffff;
+  --surface-subtle: #f1f3f1;
+  --surface-subtle-hover: #e7eae7;
+
+  --ink-primary: #111312;
+  --ink-secondary: #434946;
+  --ink-muted: #5c6360;
+
+  --border-rule: rgb(17 19 18 / 0.1);
+  --border-rule-strong: rgb(17 19 18 / 0.16);
+
+  --accent-primary: #059669;
+  --accent-soft: rgb(5 150 105 / 0.1);
+  --accent-ink: #047857;
+
+  --btn-primary-bg: #111312;
+  --btn-primary-bg-hover: #242826;
+  --btn-primary-ink: #f9faf9;
+
+  --focus-ring: #111312;
+
+  --elevation-raised:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 4px 12px -4px rgb(0 0 0 / 0.05);
+  --elevation-control:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 1px 2px rgb(0 0 0 / 0.04);
+  --elevation-control-hover:
+    0 0 0 1px rgb(0 0 0 / 0.14),
+    0 2px 6px -2px rgb(0 0 0 / 0.08);
+}
+
+.dark {
+  --surface-page: #0c0d0e;
+  --surface-header: rgb(12 13 14 / 0.86);
+  --surface-raised: #141617;
+  --surface-subtle: #1c1f20;
+  --surface-subtle-hover: #25292b;
+
+  --ink-primary: #f2f4f3;
+  --ink-secondary: #b4bbb8;
+  --ink-muted: #8a928e;
+
+  --border-rule: rgb(255 255 255 / 0.09);
+  --border-rule-strong: rgb(255 255 255 / 0.16);
+
+  --accent-primary: #34d399;
+  --accent-soft: rgb(52 211 153 / 0.12);
+  --accent-ink: #34d399;
+
+  --btn-primary-bg: #f2f4f3;
+  --btn-primary-bg-hover: #dce2df;
+  --btn-primary-ink: #0c0d0e;
+
+  --focus-ring: #f2f4f3;
+
+  /* Dark mode flattens stacked shadows to a 1px white ring */
+  --elevation-raised: 0 0 0 1px rgb(255 255 255 / 0.09);
+  --elevation-control: 0 0 0 1px rgb(255 255 255 / 0.11);
+  --elevation-control-hover: 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+
+@media (min-resolution: 2dppx) {
+  :root {
+    --border-hairline: 0.5px;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+  }
+
+  [id] {
+    scroll-margin-top: 76px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgb(5 150 105 / 0.18);
+    color: inherit;
+  }
+}
+
+.hairline-b {
+  border-bottom: var(--border-hairline) solid var(--border-rule);
+}
+
+.hairline-t {
+  border-top: var(--border-hairline) solid var(--border-rule);
+}
+
+.hairline-l {
+  border-left: var(--border-hairline) solid var(--border-rule);
+}
+
+.surface-raised {
+  background-color: var(--surface-raised);
+  box-shadow: var(--elevation-raised);
+}
+
+.control-secondary {
+  background-color: var(--surface-raised);
+  box-shadow: var(--elevation-control);
+  color: var(--ink-primary);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .control-secondary:hover {
+    background-color: var(--surface-subtle);
+    box-shadow: var(--elevation-control-hover);
+  }
+}
+
+.control-secondary:active {
+  transform: scale(0.97);
+}
+
+.control-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .control-primary:hover {
+    background-color: var(--btn-primary-bg-hover);
+  }
+}
+
+.control-primary:active {
+  transform: scale(0.97);
+}
+
+.prose-link {
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;
+  text-decoration-color: var(--border-rule-strong);
+  transition: text-decoration-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .prose-link:hover {
+    text-decoration-color: var(--accent-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control-primary,
+  .control-secondary,
+  .prose-link,
+  body {
+    transition-duration: 0.01ms;
+  }
+
+  .control-primary:active,
+  .control-secondary:active {
+    transform: none;
+  }
+}

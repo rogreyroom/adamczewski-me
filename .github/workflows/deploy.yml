@@ -1,0 +1,60 @@
+name: Deploy to MyDevil.net
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-adamczewski-me
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.3.4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Generate static site
+        run: pnpm generate
+
+      - name: Configure SSH
+        env:
+          MYDEVIL_SSH_KEY: ${{ secrets.MYDEVIL_SSH_KEY }}
+          MYDEVIL_HOST: ${{ secrets.MYDEVIL_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$MYDEVIL_SSH_KEY" > ~/.ssh/mydevil_deploy
+          chmod 600 ~/.ssh/mydevil_deploy
+          ssh-keyscan -H "$MYDEVIL_HOST" >> ~/.ssh/known_hosts
+
+      - name: Sync static output to MyDevil.net
+        env:
+          MYDEVIL_HOST: ${{ secrets.MYDEVIL_HOST }}
+          MYDEVIL_USER: ${{ secrets.MYDEVIL_USER }}
+        run: |
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/mydevil_deploy -o IdentitiesOnly=yes" \
+            .output/public/ \
+            "${MYDEVIL_USER}@${MYDEVIL_HOST}:~/domains/adamczewski.me/public_html/"
