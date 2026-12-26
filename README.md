@@ -11,7 +11,7 @@ Built with Nuxt (SSG), TypeScript, and Tailwind CSS v4. Static output is written
 - `app/config/site.ts`: Centralized content and external links. Update `links.linkedin` (or optional `links.email`) here; `nuxt.config.ts` imports this file for meta tags and the JSON-LD `Person` schema.
 - `app/components/`: Page sections (`SiteHeader`, `HeroSection`, `WorkSection`, `StackSection`, `ExperienceSection`, `ContactFooter`).
 - `app/composables/useTheme.ts`: Dark/light theme state with pre-paint initialization.
-- `public/`: Static SEO assets (`favicon.svg`, `og-image.svg`, `robots.txt`, `sitemap.xml`).
+- `public/`: Static SEO assets (`favicon.svg`, `og-image.png`, `robots.txt`, `sitemap.xml`).
 
 ## Local development
 

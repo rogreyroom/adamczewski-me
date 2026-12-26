@@ -85,11 +85,16 @@ export default defineNuxtConfig({
         { property: 'og:title', content: siteConfig.seo.title },
         { property: 'og:description', content: siteConfig.seo.description },
         { property: 'og:image', content: `${siteConfig.links.website}${siteConfig.seo.ogImage}` },
+        { property: 'og:image:type', content: 'image/png' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: siteConfig.seo.ogImageAlt },
         // Twitter / X
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: siteConfig.seo.title },
         { name: 'twitter:description', content: siteConfig.seo.description },
         { name: 'twitter:image', content: `${siteConfig.links.website}${siteConfig.seo.ogImage}` },
+        { name: 'twitter:image:alt', content: siteConfig.seo.ogImageAlt },
       ],
       link: [
         { rel: 'canonical', href: siteConfig.links.website },

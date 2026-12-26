@@ -69,7 +69,8 @@ export const siteConfig = {
     title: 'Robert Adamczewski | Independent Frontend Developer (Vue, Nuxt, TypeScript)',
     description:
       'Independent Frontend Developer (B2B) in Poland specializing in Vue, Nuxt, TypeScript, and open-source AI developer tooling. Contracting with farm24.io (F24 Group) and maintaining skillctl.',
-    ogImage: '/og-image.svg',
+    ogImage: '/og-image.png',
+    ogImageAlt: 'Robert Adamczewski — Independent Frontend Developer (Vue, Nuxt, TypeScript)',
     locale: 'en_US',
   },
 
