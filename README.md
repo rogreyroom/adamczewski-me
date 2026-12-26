@@ -44,6 +44,7 @@ Required GitHub repository secrets:
 - `MYDEVIL_HOST` (for example `s22.mydevil.net`)
 - `MYDEVIL_USER` (MyDevil SSH username)
 - `MYDEVIL_SSH_KEY` (private Ed25519 deploy key whose public key is in `~/.ssh/authorized_keys` on MyDevil)
+- `MYDEVIL_KNOWN_HOSTS` (pinned SSH host keys for `MYDEVIL_HOST`)
 
 For manual deployment from your machine:
 

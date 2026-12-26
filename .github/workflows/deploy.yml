@@ -41,13 +41,14 @@ jobs:
       - name: Configure SSH
         env:
           MYDEVIL_SSH_KEY: ${{ secrets.MYDEVIL_SSH_KEY }}
-          MYDEVIL_HOST: ${{ secrets.MYDEVIL_HOST }}
+          MYDEVIL_KNOWN_HOSTS: ${{ secrets.MYDEVIL_KNOWN_HOSTS }}
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
           printf '%s\n' "$MYDEVIL_SSH_KEY" > ~/.ssh/mydevil_deploy
           chmod 600 ~/.ssh/mydevil_deploy
-          ssh-keyscan -H "$MYDEVIL_HOST" >> ~/.ssh/known_hosts
+          printf '%s\n' "$MYDEVIL_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
 
       - name: Sync static output to MyDevil.net
         env:
