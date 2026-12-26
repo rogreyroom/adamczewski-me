@@ -44,6 +44,7 @@ export const siteConfig = {
     website: 'https://adamczewski.me',
     github: 'https://github.com/rogreyroom',
     linkedin: 'https://www.linkedin.com/in/robert-adamczewski/',
+    x: 'https://x.com/rogreyroom',
     farm24: 'https://farm24.io',
     skillctlRepo: 'https://github.com/rogreyroom/skillctl',
     skillctlDocs: 'https://rogreyroom.github.io/skillctl/',

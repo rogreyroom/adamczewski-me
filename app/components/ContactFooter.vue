@@ -55,6 +55,16 @@ const currentYear = new Date().getFullYear()
             <span>GitHub</span>
             <ArrowUpRight class="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
           </a>
+
+          <a
+            :href="siteConfig.links.x"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="control-secondary inline-flex min-h-11 items-center gap-2 rounded-lg py-2.5 pr-3.5 pl-4 text-sm font-medium whitespace-nowrap select-none"
+          >
+            <span>X</span>
+            <ArrowUpRight class="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </div>
@@ -81,6 +91,14 @@ const currentYear = new Date().getFullYear()
           class="inline-flex min-h-11 items-center transition-colors duration-150 ease-[var(--ease-out)] hover-fine:hover:text-ink"
         >
           LinkedIn
+        </a>
+        <a
+          :href="siteConfig.links.x"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center transition-colors duration-150 ease-[var(--ease-out)] hover-fine:hover:text-ink"
+        >
+          X
         </a>
         <a
           :href="siteConfig.links.skillctlDocs"

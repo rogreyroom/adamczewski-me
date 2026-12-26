@@ -38,6 +38,7 @@ const personSchema = {
   sameAs: [
     siteConfig.links.github,
     siteConfig.links.linkedin,
+    siteConfig.links.x,
     siteConfig.links.skillctlDocs,
   ],
 }
@@ -91,6 +92,7 @@ export default defineNuxtConfig({
         { property: 'og:image:alt', content: siteConfig.seo.ogImageAlt },
         // Twitter / X
         { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:creator', content: `@${siteConfig.person.handle}` },
         { name: 'twitter:title', content: siteConfig.seo.title },
         { name: 'twitter:description', content: siteConfig.seo.description },
         { name: 'twitter:image', content: `${siteConfig.links.website}${siteConfig.seo.ogImage}` },
